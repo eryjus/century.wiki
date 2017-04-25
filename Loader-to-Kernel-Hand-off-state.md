@@ -2,6 +2,8 @@
 
 Well, this will depend on the architecture, but in short the goal is to get the processor into its native mode and set it up completely.  Some processors (x86_64) cannot access certain information and cannot do certain things once the native mode has been attained.  Therefore, the loader will be responsible for collecting all this information into a specific location to be used by the kernel once it has been loaded.
 
+The overall objective is to have common code running at the kernel, with drivers being architecture-specific.  As an example, the 80x86 CPU family will use hardware ports to access a UART while the RPi2B will use memory mapped I/O to access its UART.  Much of the initialization the loader performs will be architecture-specific in order to allow for this common kernel design.  This objective might drive an exo-kernel implementation.
+
 ***
 
 ## GDT/IDT/Interrupt handler initialization
